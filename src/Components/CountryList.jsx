@@ -14,11 +14,18 @@ function CountryList() {
   const [isSearchPerformed, setIsSearchPerformed] = useState(false);
 
   useEffect(() => {
-    getService().then((response) => {
-      const countries = response.data;
-      setCountriesData(countries);
-      setFilteredCountriesData(countries);
-    });
+    getService()
+      .then((response) => {
+        const countries = response.data;
+        setCountriesData(countries);
+        setFilteredCountriesData(countries);
+      })
+      .catch((error) => {
+        console.error(
+          "Error fetching countries:",
+          error.response || error.message
+        );
+      });
   }, []);
 
   const handleRegionChange = (e) => {
@@ -116,7 +123,7 @@ function CountryList() {
                 style={{ stroke: "#D2D5DA", strokeWidth: 2.5 }}
               />
               <input
-                className=" bg-[#282B30] w-full md:w-[35vw] py-2.5 pl-9 rounded-2xl   focus:border-none focus:outline-[#D2D5DA]  "
+                className=" bg-[#282B30] w-full md:w-[35vw] py-2.5 pl-9 small sm:medium  focus:border-none rounded-2xl focus:outline-[#D2D5DA]  "
                 type="text"
                 placeholder="Search by Name, Region, Subregion .."
                 onChange={handleNameChange}
@@ -128,9 +135,9 @@ function CountryList() {
           <div className="md:flex gap-6">
             <div>
               <div className="pt-3">
-                <p className="small pb-2">Sort by</p>
+                <p className="small sm:medium pb-2">Sort by</p>
                 <select
-                  className="w-full p-2 rounded-xl outline-solid outline-[#282B30] medium"
+                  className="w-full p-2 rounded-2xl outline-solid outline-[#282B30] small sm:medium"
                   onChange={handleSortChange}
                 >
                   <option value="population">Population</option>
@@ -139,9 +146,9 @@ function CountryList() {
                 </select>
               </div>
 
-              <div className="pt-7 pb-2.5">
-                <p className="small"> Region</p>
-                <div className="medium">
+              <div className="pt-7 pb-2.5 small sm:medium">
+                <p className="small sm:medium"> Region</p>
+                <div className="medium grid  grid-cols-2  gap-3 ">
                   {[
                     "Americas",
                     "Antarctic",
@@ -183,21 +190,19 @@ function CountryList() {
               </div>
             </div>
 
-            <div className="flex flex-[140%] ">
-              <table className=" w-[100%] table-fixed border-spacing-[2rem] border-separate  ">
-                <thead className="  pb-4 ">
+            <div className="flex flex-[140%]  text-[px] sm:text-4xl ">
+              <table className=" w-full table-fixed border-separate  border-spacing-[1rem] sm:border-spacing-[2rem]  small text-[10px] sm:text-base md:text-lg break-words whitespace-normal">
+                <thead className=" pb-4 ">
                   <tr className="text-left pb-6 ">
-                    <th className="small  py-2 w-[20%]">Flag</th>
-                    <th className=" small py-2 w-[20%]">Name</th>
-                    <th className=" small py-2 w-[20%]">Population</th>
-                    <th className="small py-2 w-[20%]">Area (km²)</th>
-                    <th className=" small lg:block hidden  py-2 w-[20%]">
-                      Region
-                    </th>
+                    <th className="  py-2 w-[20%]">Flag</th>
+                    <th className="py-2 w-[20%]">Name</th>
+                    <th className=" py-2 w-[20%]">Population</th>
+                    <th className="py-2 w-[20%]">Area (km²)</th>
+                    <th className=" lg:block hidden  py-2 w-[20%]">Region</th>
                   </tr>
                 </thead>
 
-                <tbody className="border-t-2 border-[#282B30] semi-bold pt-4">
+                <tbody className="border-t-2 border-[#282B30] pt-4 ">
                   {filteredCountriesData.map((country) => (
                     <tr key={country.cca3}>
                       <td>
@@ -209,12 +214,12 @@ function CountryList() {
                           />
                         </Link>
                       </td>
-                      <td>
+                      <td className="">
                         <Link to={`/countries/${country.cca3}`}>
                           {country.name.common}
                         </Link>
                       </td>
-                      <td>
+                      <td className=" ">
                         <Link to={`/countries/${country.cca3}`}>
                           {country.population.toLocaleString() || "N/A"}
                         </Link>
