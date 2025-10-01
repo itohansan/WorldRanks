@@ -206,12 +206,16 @@ const CountryDetails = () => {
               {touristImages.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-4">
                   {touristImages.map((img) => (
-                    <img
+                    <div
                       key={img.id}
-                      src={img.webformatURL}
-                      alt={img.tags}
-                      className="rounded-xl shadow-md"
-                    />
+                      className="aspect-w-16 aspect-h-9 overflow-hidden rounded-xl shadow-md"
+                    >
+                      <img
+                        src={img.webformatURL}
+                        alt={img.tags}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                   ))}
                 </div>
               ) : (
