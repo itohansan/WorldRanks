@@ -1,30 +1,27 @@
-// import axios from "axios";
-
-// const URL = "https://restcountries.com/v3.1";
-
-// export const getService = () => {
-//   return axios.get(`${URL}/all`);
-// };
-
-// export function getCountryDetails(countryCode) {
-//   return axios.get(`${URL}/alpha/${countryCode}`);
-// }
-
-// Fetch all countries with specific fields
 import axios from "axios";
 
-const URL = "https://restcountries.com/v3.1";
+// Country data lives in public/data/countries.json, so the app needs no API key
+// and keeps working if an outside API changes. Sources are listed in the README.
+let request;
 
-// For list view: ≤10 fields
-export const getService = () => {
-  return axios.get(
-    `${URL}/all?fields=name,cca3,flags,population,area,region,independent,borders`
-  );
+// Load the file once and share it between pages.
+const loadCountries = () => {
+  if (!request) {
+    request = axios.get("/data/countries.json").catch((error) => {
+      request = undefined; // let the next call try again
+      throw error;
+    });
+  }
+  return request;
 };
 
-// For detail view: you can request more fields here if allowed
-export function getCountryDetails(countryCode) {
-  return axios.get(
-    `${URL}/alpha/${countryCode}?fields=name,cca3,flags,population,area,region,subregion,capital,languages,currencies,borders,continents`
-  );
+// For the list view.
+export const getService = () => loadCountries();
+
+// For the detail view.
+export async function getCountryDetails(countryCode) {
+  const { data } = await loadCountries();
+  const country = data.find((item) => item.cca3 === countryCode);
+  if (!country) throw new Error(`No country with code ${countryCode}`);
+  return { data: country };
 }
