@@ -60,7 +60,8 @@ function CountryList() {
   };
 
   useEffect(() => {
-    let filteredCountries = countriesData;
+    // Copy first: sorting the state array in place would not re-render the list.
+    let filteredCountries = [...countriesData];
 
     // Filter countries by selected regions and name
     if (regions.length > 0) {
@@ -77,9 +78,9 @@ function CountryList() {
 
     // Apply sorting based on the selected sort criteria
     if (sortBy === "population") {
-      filteredCountries.sort((a, b) => a.population - b.population);
+      filteredCountries.sort((a, b) => b.population - a.population);
     } else if (sortBy === "area") {
-      filteredCountries.sort((a, b) => a.area - b.area);
+      filteredCountries.sort((a, b) => b.area - a.area);
     } else if (sortBy === "name") {
       filteredCountries.sort((a, b) =>
         a.name.common.localeCompare(b.name.common)
@@ -95,9 +96,9 @@ function CountryList() {
       filteredCountries = filteredCountries.filter(
         (country) => country.independent
       );
-    } else if (isIndependent === "false") {
+    } else if (isIndependent === "un") {
       filteredCountries = filteredCountries.filter(
-        (country) => !country.independent
+        (country) => country.unMember
       );
     }
 
@@ -175,8 +176,8 @@ function CountryList() {
                 <p className="small pb-2">Status</p>
                 <div className="flex flex-col gap-1 medium">
                   <CheckBox
-                    value="false"
-                    checked={isIndependent === "false"}
+                    value="un"
+                    checked={isIndependent === "un"}
                     label="Members of the United Nations"
                     onChange={handleIndependentChange}
                   />
